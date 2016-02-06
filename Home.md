@@ -18,6 +18,14 @@ Laws:
 * transaction cannot create pointer to paxos round if that would result in it belonging to more than 1 paxos round, it that is the case then it has to add itself to "awaiting"
 
 
+What does it mean "logical single paxos instance"?
+Paxos instance (round) is identified by algorithm which takes into account transaction items and conflict resolution with other transactions.
+If for transaction at given node there is only one candidate then it can proceed to propose itself.
+If there is single transaction round at least for quorum of paxos cohort (that would mean that others do not have quorum), then it can enter "prepare stage".
+
+Once this single logical transaction round is reached there is no way for other transactions to create another paxos round which would break this singularity. However other transaction, that participate in same logical single round can try to execute. Paxos will guarantee that only one will succeed. Commit in Mp will roll back other transactions, where roll back means deleting their private memtables.
+
+
 Notes:
 ----------
 * paxos within node is identified by UUID (transaction's timeuuid which begun paxos round can be used)
