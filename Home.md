@@ -47,7 +47,8 @@ Send commit to all participating nodes
 
 How to find Paxos instance for given transaction? 
 --------
-* there can be many concurrently running candidates for that transaction
+ there can be many concurrently running candidates for that transaction
+
 1. Acquire lock per transaction item of given transaction state - locks are acquired using sorted transaction items so that there are no deadlocks
 2. Query MppPaxosIndex by each transaction item
 3. There can be 0, 1 or MppPaxosRoundPointers
