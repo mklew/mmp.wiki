@@ -72,3 +72,12 @@ Reading with MP Paxos
 
 Notes:
 * in MppPaxosPointer TransactionState has to be kept because this is starting point to do MP Paxos
+
+
+Conflict checking notes
+---------------------
+* data may not be consistent on single node -> need to read from quorum to get consistent data
+* if data is read then private transaction data can be marked as "frozen" and consistent data put into it.
+* conflict can be checked on the cell level
+* conflict checking can be simpler, quicker because it is just tradeoff between performance and concurrency. 
+* still quorum read of data has to be done, but it would have to be done anyway during committing paxos round so it just happens earlier.
