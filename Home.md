@@ -15,7 +15,8 @@ Definitions:
 Laws:
 ---------
 * transaction can only proceed with its own proposal if its paxos instance can be uniquely identified across quorum of paxos cohort
-* 
+* transaction cannot create pointer to paxos round if that would result in it belonging to more than 1 paxos round, it that is the case then it has to add itself to "awaiting"
+
 
 Notes:
 ----------
