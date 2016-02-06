@@ -60,3 +60,15 @@ How to find Paxos instance for given transaction?
 7. If there are no real conflicts try this procedure once again, passing information about "resolved conflicts" so that they won't be checked again
 8. If there are conflicts acquire locks per transaction item
 9. For each conflict add itself to conflictingTransactions list
+
+Reading with MP Paxos
+----------------------
+1. Select for some key in some column family
+2. TransactionItem can be created for this keyspace, column family, token(key)
+3. Replicas can be found.
+4. Their MpPaxosIndex can be checked to see if there are any MpPaxosPointers for that transaction item
+5. If there are then try to finish that paxos round, which requires checking everything again -- given transaction state check if there is unique paxos instance across all nodes.
+6. When paxos round is finished (rollbacked or committed) then just do read.
+
+Notes:
+* in MppPaxosPointer TransactionState has to be kept because this is starting point to do MP Paxos
