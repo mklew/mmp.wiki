@@ -76,6 +76,7 @@ Given TransactionState: ts at Node: node
 Reading with MP Paxos
 ----------------------
 Idea 1: longer execution path
+
 1. Select for some key in some column family
 2. TransactionItem can be created for this keyspace, column family, token(key)
 3. Replicas can be found.
@@ -89,6 +90,7 @@ Idea 1: longer execution path
 11. Eventually there are no more participants and consistent data is returned.
 
 Idea 2: Shorter execution path
+
 first points same as above: given item, find replicas, find participants
 1. Find all paxos ids
 2. For each paxos round
