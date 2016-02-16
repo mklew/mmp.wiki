@@ -92,6 +92,7 @@ Idea 1: longer execution path
 Idea 2: Shorter execution path
 
 first points same as above: given item, find replicas, find participants
+
 1. Find all paxos ids
 2. For each paxos round
 3. Do prepare
