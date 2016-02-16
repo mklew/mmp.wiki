@@ -75,6 +75,7 @@ Given TransactionState: ts at Node: node
 
 Reading with MP Paxos
 ----------------------
+Idea 1: longer execution path
 1. Select for some key in some column family
 2. TransactionItem can be created for this keyspace, column family, token(key)
 3. Replicas can be found.
@@ -86,6 +87,15 @@ Reading with MP Paxos
 9. Try to execute one of them. 
 10. After success try again to "read with paxos" 
 11. Eventually there are no more participants and consistent data is returned.
+
+Idea 2: Shorter execution path
+first points same as above: given item, find replicas, find participants
+1. Find all paxos ids
+2. For each paxos round
+3. Do prepare
+4. If there is in progress proposal of transaction state, try to proceed with proposal
+5. (short circut: can check if this TX is really conflicting with item) If not then can continue with execution in the background, but do just read of data
+6. If there are no proposals, just read data.
 
 Notes:
 * in MppPaxosParticipant TransactionState has to be kept because this is starting point to do MP Paxos
