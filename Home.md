@@ -63,6 +63,7 @@ Send commit to all participating nodes
 How to register transaction in MpIndex? 
 --------
 Given TransactionState: ts at Node: node
+
 1. Filter ts items by those owned by node
 2. Acquire locks for those _sorted items_ - guarantee of no deadlock
 3. Create new _participant_ p
